@@ -6,7 +6,7 @@ const features = [
   {
     icon: '⚡',
     title: 'Telegram Alerts',
-    body: 'Every enquiry pings your phone instantly. Never miss a lead while you\'re on the floor.',
+    body: "Every enquiry pings your phone instantly. Never miss a lead while you're on the floor.",
     label: 'Real-time',
   },
   {
@@ -67,37 +67,36 @@ export default function Features() {
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16 items-end">
-          <h2 className="font-barlow font-black uppercase text-[52px] leading-[0.92] tracking-tight">
-            <span className="text-[#111111]">Everything You Need.</span>
-            <br />
-            <span className="text-[#E8500A]">Nothing You Don't.</span>
+          <h2 className="font-barlow font-black uppercase text-[52px] leading-[0.92] tracking-tight text-[#0A2540]">
+            <span className="block">Everything Included.</span>
+            <span className="block text-[#F97316]">One System.</span>
           </h2>
-          <p className="font-dm text-base text-[#555555] leading-relaxed max-w-[400px]">
-            No bloated CRM. No steep learning curve. Six features that cover every step from
-            first enquiry to signed job.
+          <p className="font-dm text-base text-[#6B7280] leading-relaxed max-w-[400px]">
+            Six features. All working together. No bloated CRM, no steep learning curve — just
+            everything you need to stop losing jobs.
           </p>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E8E6E0]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E5E7EB]">
           {features.map((feat, i) => (
             <div
               key={i}
-              className="fade-up bg-white p-8 flex flex-col hover:bg-[#FAFAFA] transition-colors duration-200"
+              className="fade-up bg-white p-8 flex flex-col hover:bg-[#F8FAFC] transition-colors duration-200"
               style={{ transitionDelay: `${i * 80}ms` }}
             >
-              {/* Icon box */}
-              <div className="w-11 h-11 rounded-lg bg-[#FEF0E9] flex items-center justify-center text-xl mb-5">
-                {feat.icon}
+              {/* Icon box — navy bg on light grey */}
+              <div className="w-11 h-11 rounded-lg bg-[#E5E7EB] flex items-center justify-center text-xl mb-5">
+                <span className="text-[#0A2540]">{feat.icon}</span>
               </div>
 
-              <h3 className="font-barlow font-black uppercase text-[22px] tracking-tight text-[#111111] mb-3">
+              <h3 className="font-barlow font-black uppercase text-[22px] tracking-tight text-[#0A2540] mb-3">
                 {feat.title}
               </h3>
-              <p className="font-dm text-sm text-[#555555] leading-relaxed flex-1 mb-5">
+              <p className="font-dm text-sm text-[#6B7280] leading-relaxed flex-1 mb-5">
                 {feat.body}
               </p>
-              <span className="self-start font-dm text-xs font-semibold text-[#E8500A] bg-[#FEF0E9] px-3 py-1 rounded-full">
+              <span className="self-start font-dm text-xs font-semibold text-[#F97316] bg-[#FFF7ED] px-3 py-1 rounded-full">
                 {feat.label}
               </span>
             </div>

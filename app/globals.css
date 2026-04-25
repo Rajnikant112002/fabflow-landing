@@ -8,7 +8,7 @@ html {
 
 body {
   background-color: #ffffff;
-  color: #111111;
+  color: #0A2540;
 }
 
 @keyframes marquee {
@@ -18,6 +18,15 @@ body {
 
 .animate-marquee {
   animation: marquee 28s linear infinite;
+}
+
+@keyframes arrowPulse {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(5px); opacity: 0.6; }
+}
+
+.animate-arrow {
+  animation: arrowPulse 1.6s ease-in-out infinite;
 }
 
 @keyframes fadeUp {

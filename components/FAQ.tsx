@@ -33,24 +33,24 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="border-t border-[#E8E6E0]">
+    <div className="border-t border-[#E5E7EB]">
       <button
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center justify-between py-5 text-left group"
         aria-expanded={open}
       >
-        <span className="font-dm font-semibold text-base text-[#111111] pr-6">{q}</span>
+        <span className="font-dm font-semibold text-base text-[#0A2540] pr-6">{q}</span>
         <span
           className={`w-7 h-7 rounded-full border flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
             open
-              ? 'border-[#E8500A] bg-[#FEF0E9] rotate-45'
-              : 'border-[#E8E6E0] group-hover:border-[#111111]'
+              ? 'border-[#F97316] bg-[#FFF7ED] rotate-45'
+              : 'border-[#E5E7EB] group-hover:border-[#0A2540]'
           }`}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
             <path
               d="M6 1v10M1 6h10"
-              stroke={open ? '#E8500A' : '#111111'}
+              stroke={open ? '#F97316' : '#0A2540'}
               strokeWidth="1.5"
               strokeLinecap="round"
             />
@@ -58,7 +58,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
         </span>
       </button>
       <div className={`faq-answer ${open ? 'open' : ''}`}>
-        <p className="font-dm text-sm text-[#555555] leading-relaxed pb-5">{a}</p>
+        <p className="font-dm text-sm text-[#6B7280] leading-relaxed pb-5">{a}</p>
       </div>
     </div>
   )
@@ -91,14 +91,14 @@ export default function FAQ() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* LEFT */}
           <div>
-            <p className="font-dm text-sm font-semibold text-[#E8500A] uppercase tracking-widest mb-4">
+            <p className="font-dm text-sm font-semibold text-[#F97316] uppercase tracking-widest mb-4">
               FAQ
             </p>
-            <h2 className="font-barlow font-black uppercase text-[52px] leading-[0.92] tracking-tight mb-5">
-              <span className="text-[#111111]">Questions </span>
-              <span className="text-[#E8500A]">Answered</span>
+            <h2 className="font-barlow font-black uppercase text-[52px] leading-[0.92] tracking-tight mb-5 text-[#0A2540]">
+              Common{' '}
+              <span className="text-[#F97316]">Questions</span>
             </h2>
-            <p className="font-dm text-base text-[#555555] leading-relaxed mb-10">
+            <p className="font-dm text-base text-[#6B7280] leading-relaxed mb-10">
               Everything you need to know before booking a demo. No fluff.
             </p>
 
@@ -106,27 +106,27 @@ export default function FAQ() {
               {faqs.map((faq, i) => (
                 <FAQItem key={i} q={faq.q} a={faq.a} />
               ))}
-              <div className="border-t border-[#E8E6E0]" />
+              <div className="border-t border-[#E5E7EB]" />
             </div>
           </div>
 
-          {/* RIGHT — Sticky CTA card */}
+          {/* RIGHT — Sticky card — navy bg */}
           <div className="lg:sticky lg:top-28">
-            <div className="fade-up bg-white border border-[#E8E6E0] rounded-xl p-9 shadow-[0_2px_16px_rgba(0,0,0,0.05)]">
-              <h3 className="font-barlow font-black uppercase text-[28px] tracking-tight text-[#111111] mb-4">
+            <div className="fade-up bg-[#0A2540] border border-[#0A2540] rounded-xl p-9">
+              <h3 className="font-barlow font-black uppercase text-[28px] tracking-tight text-white mb-4">
                 Still have questions?
               </h3>
-              <p className="font-dm text-base text-[#555555] leading-relaxed mb-8">
-                Book a free 20-minute demo call. We'll show you the live system and answer
+              <p className="font-dm text-base text-white/70 leading-relaxed mb-8">
+                Book a free 20-minute demo call. We will show you the live system and answer
                 everything. No sales pressure.
               </p>
               <a
                 href="#contact"
-                className="block w-full text-center font-dm font-semibold text-base bg-[#E8500A] text-white px-6 py-3.5 rounded-lg hover:bg-[#c94208] transition-all duration-200 hover:-translate-y-px mb-4"
+                className="block w-full text-center font-dm font-semibold text-base bg-[#F97316] text-white px-6 py-3.5 rounded-lg hover:bg-[#EA6C0A] transition-all duration-200 hover:-translate-y-px mb-4"
               >
                 Book a Free Demo →
               </a>
-              <p className="font-dm text-xs text-[#999999] text-center">No commitment required.</p>
+              <p className="font-dm text-xs text-white/40 text-center">No commitment required.</p>
             </div>
           </div>
         </div>

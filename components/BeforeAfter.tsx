@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 const before = [
-  'Enquiry sits unread 4–6 hours',
+  'Enquiry sits unread 4-6 hours',
   'Generic "thanks" auto-reply',
   'Quote takes days (if at all)',
   'Forgot to follow up',
@@ -62,41 +62,41 @@ export default function BeforeAfter() {
   }, [])
 
   return (
-    <section id="results" className="bg-[#F5F4F0] py-24" ref={ref}>
+    <section id="results" className="bg-[#E5E7EB] py-24" ref={ref}>
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="font-barlow font-black uppercase text-[52px] leading-[0.92] tracking-tight">
-            <span className="text-[#111111]">Before vs </span>
-            <span className="text-[#E8500A]">After FabFlow</span>
+          <h2 className="font-barlow font-black uppercase text-[52px] leading-[0.92] tracking-tight text-[#0A2540]">
+            <span className="block">What Changes When</span>
+            <span className="block text-[#F97316]">You Use FabFlow</span>
           </h2>
         </div>
 
         {/* Three column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-6 items-start">
           {/* Before card */}
-          <div className="fade-up bg-white border border-[#E8E6E0] rounded-xl p-8">
-            <p className="font-dm text-xs font-semibold uppercase tracking-widest text-[#999999] mb-6">
+          <div className="fade-up bg-white border border-[#E5E7EB] rounded-xl p-8">
+            <p className="font-dm text-xs font-semibold uppercase tracking-widest text-[#6B7280] mb-6">
               Before
             </p>
             <div className="flex flex-col gap-4">
               {before.map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <XIcon />
-                  <span className="font-dm text-sm text-[#555555]">{item}</span>
+                  <span className="font-dm text-sm text-[#6B7280]">{item}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Arrow */}
+          {/* Arrow — orange circle */}
           <div className="hidden lg:flex items-center justify-center py-8">
-            <div className="w-10 h-10 rounded-full bg-white border border-[#E8E6E0] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-[#F97316] flex items-center justify-center">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path
                   d="M3 8h10M9 4l4 4-4 4"
-                  stroke="#E8500A"
-                  strokeWidth="1.5"
+                  stroke="white"
+                  strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -104,22 +104,19 @@ export default function BeforeAfter() {
             </div>
           </div>
 
-          {/* After card */}
+          {/* After card — light navy tint bg, navy border */}
           <div
-            className="fade-up bg-white border rounded-xl p-8"
-            style={{
-              borderColor: 'rgba(232,80,10,0.2)',
-              transitionDelay: '120ms',
-            }}
+            className="fade-up rounded-xl p-8 border border-[#0A2540]/20"
+            style={{ backgroundColor: '#F0F4F8', transitionDelay: '120ms' }}
           >
-            <p className="font-dm text-xs font-semibold uppercase tracking-widest text-[#E8500A] mb-6">
+            <p className="font-dm text-xs font-semibold uppercase tracking-widest text-[#F97316] mb-6">
               After FabFlow
             </p>
             <div className="flex flex-col gap-4">
               {after.map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <CheckIcon />
-                  <span className="font-dm text-sm text-[#111111] font-medium">{item}</span>
+                  <span className="font-dm text-sm text-[#0A2540] font-medium">{item}</span>
                 </div>
               ))}
             </div>

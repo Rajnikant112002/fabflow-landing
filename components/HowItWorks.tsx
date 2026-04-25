@@ -5,27 +5,35 @@ import { useEffect, useRef } from 'react'
 const steps = [
   {
     num: '01',
-    title: 'Enquiry Lands',
-    body: 'Prospect fills your form. Takes 90 seconds.',
-    time: 'Day 0',
+    icon: '📋',
+    title: 'Enquiry Comes In',
+    what: 'Prospect fills your form — from Google, Facebook, or your website',
+    get: 'Lead instantly saved to your dashboard with all their details',
+    helps: 'Nothing slips through the cracks',
   },
   {
     num: '02',
-    title: 'You Get Pinged',
-    body: 'Telegram hits your phone in 30 seconds.',
-    time: '30 seconds later',
+    icon: '📱',
+    title: "You're Notified Instantly",
+    what: 'Telegram sends you a ping in 30 seconds — name, service needed, job summary',
+    get: "Full lead details on your phone before you've even put down the grinder",
+    helps: 'You know about every job the moment it comes in',
   },
   {
     num: '03',
-    title: 'Auto Reply Sent',
-    body: "Personalised email in the prospect's inbox within 2 minutes.",
-    time: '2 minutes later',
+    icon: '✉️',
+    title: 'Prospect Gets a Reply',
+    what: "AI sends a personalised email reply within 2 minutes — in your shop's voice",
+    get: 'Prospect thinks you personally replied — builds trust immediately',
+    helps: "You're always the first to respond",
   },
   {
     num: '04',
-    title: 'Quote In One Click',
-    body: 'Open dashboard, set price, send. Done in 60 seconds.',
-    time: 'When you\'re ready',
+    icon: '📄',
+    title: 'You Send the Quote',
+    what: 'Open the dashboard, click Generate Quote, set your price, hit Send',
+    get: "Professional branded quote in the prospect's inbox in under 60 seconds",
+    helps: 'Win the job before they shop around',
   },
 ]
 
@@ -44,63 +52,96 @@ export default function HowItWorks() {
           }
         })
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     )
     els.forEach((el) => obs.observe(el))
     return () => obs.disconnect()
   }, [])
 
   return (
-    <section id="how" className="bg-[#F5F4F0] py-24" ref={ref}>
+    <section id="how" className="bg-[#E5E7EB] py-24" ref={ref}>
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-20">
-          <h2 className="font-barlow font-black uppercase text-[52px] leading-[0.92] tracking-tight mb-5">
-            <span className="text-[#111111]">From Enquiry To </span>
-            <span className="text-[#E8500A]">Won Job.</span>
-            <br />
-            <span className="text-[#111111]">Automatically.</span>
+        <div className="text-center mb-16">
+          <h2 className="font-barlow font-black uppercase text-[52px] leading-[0.92] tracking-tight mb-5 text-[#0A2540]">
+            How FabFlow Works
           </h2>
-          <p className="font-dm text-base text-[#555555] leading-relaxed max-w-[480px] mx-auto">
-            Four steps. Zero effort from you. The whole thing runs while you're on the floor.
+          <p className="font-dm text-base text-[#6B7280] leading-relaxed max-w-[440px] mx-auto">
+            Set up once. Runs automatically from that point forward.
           </p>
         </div>
 
-        {/* Steps */}
-        <div className="relative">
-          {/* Dashed connector line */}
-          <div
-            className="hidden lg:block absolute top-10 left-0 right-0 h-px"
-            style={{
-              backgroundImage:
-                'repeating-linear-gradient(to right, #E8E6E0 0, #E8E6E0 8px, transparent 8px, transparent 16px)',
-            }}
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            {steps.map((step, i) => (
+        {/* Flow diagram */}
+        <div className="flex flex-col lg:flex-row items-stretch gap-0">
+          {steps.map((step, i) => (
+            <div key={i} className="flex flex-col lg:flex-row items-stretch flex-1">
+              {/* Step card */}
               <div
-                key={i}
-                className="fade-up flex flex-col items-center text-center relative"
+                className="fade-up bg-white border border-[#E5E7EB] rounded-xl p-6 flex flex-col flex-1"
                 style={{ transitionDelay: `${i * 120}ms` }}
               >
-                {/* Circle */}
-                <div className="w-20 h-20 rounded-full border-2 border-[#E8E6E0] bg-[#F5F4F0] flex items-center justify-center mb-6 relative z-10 group hover:border-[#E8500A] hover:bg-[#FEF0E9] transition-all duration-300 cursor-default">
-                  <span className="font-barlow font-black text-2xl text-[#111111] group-hover:text-[#E8500A] transition-colors duration-300">
-                    {step.num}
-                  </span>
+                {/* Number + icon row */}
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-[#0A2540] flex items-center justify-center flex-shrink-0">
+                    <span className="font-barlow font-black text-sm text-white">{step.num}</span>
+                  </div>
+                  <span className="text-2xl">{step.icon}</span>
                 </div>
 
-                <h3 className="font-barlow font-black uppercase text-[22px] tracking-tight text-[#111111] mb-3">
+                {/* Title */}
+                <h3 className="font-barlow font-black uppercase text-[20px] tracking-tight text-[#0A2540] mb-3">
                   {step.title}
                 </h3>
-                <p className="font-dm text-sm text-[#555555] leading-relaxed mb-4">{step.body}</p>
-                <span className="font-dm text-xs font-semibold text-[#E8500A] bg-[#FEF0E9] px-3 py-1.5 rounded-full">
-                  {step.time}
-                </span>
+
+                {/* What happens */}
+                <p className="font-dm text-sm text-[#6B7280] leading-relaxed mb-4">
+                  {step.what}
+                </p>
+
+                {/* What they get — highlighted box */}
+                <div className="bg-[#E5E7EB] rounded-lg px-4 py-3 mb-4 flex-1">
+                  <p className="font-dm text-sm text-[#0A2540] font-medium leading-relaxed">
+                    {step.get}
+                  </p>
+                </div>
+
+                {/* How it helps */}
+                <p className="font-dm text-xs font-semibold text-[#F97316]">
+                  {step.helps}
+                </p>
               </div>
-            ))}
-          </div>
+
+              {/* Arrow between steps */}
+              {i < steps.length - 1 && (
+                <>
+                  {/* Desktop: right arrow */}
+                  <div className="hidden lg:flex items-center justify-center w-10 flex-shrink-0">
+                    <span className="animate-arrow text-[#F97316] font-bold text-2xl select-none">
+                      →
+                    </span>
+                  </div>
+                  {/* Mobile: down arrow */}
+                  <div className="flex lg:hidden items-center justify-center h-8">
+                    <span className="animate-arrow text-[#F97316] font-bold text-2xl select-none">
+                      ↓
+                    </span>
+                  </div>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Follow-up callout */}
+        <div className="fade-up mt-10 bg-[#0A2540] rounded-xl px-8 py-7" style={{ transitionDelay: '500ms' }}>
+          <p className="font-dm text-base text-white leading-relaxed text-center max-w-[720px] mx-auto">
+            <span className="font-semibold text-white">If the prospect goes quiet after your quote</span>
+            {' '}—{' '}
+            <span className="text-white/80">
+              FabFlow automatically sends a Day 3 and Day 7 follow-up email. You do nothing.
+              It handles it.
+            </span>
+          </p>
         </div>
       </div>
     </section>
